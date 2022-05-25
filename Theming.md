@@ -2,24 +2,25 @@ Onagre theme can be configured in `$XDG_CONFIG_HOME/onagre/theme.scss`.
 
 A `.scss` extension is used for configuration in order to get syntax highlighting, but only a small subset of scss is supported along with some custom properties prefixed with `--`. 
 
-There are no selector each class must respect the predefined nesting order. 
+**Difference with css/scss:**
+- no selectors, each class must respect the predefined nesting order.
+- color properties support only hex values (opacity is supported)?
+- unit properties support pixel values only (except for `border-radius` which expects percent value.
+- unit suffix such as `px` and `%` are optional.
 
-## Properties
+**Inheritance:**
 
-- `--exit-unfocused`
-  - Type: `bool`
-  - Description: exit Onagre when it loose focus
-- `--font-family`
-  - Type: `String`
-  - Description: Define the container font family
-- `--icon-theme`
-  - Type: `String`
-  - Description: Define icon theme
-- `--icon-size`
-  - Type: `Integer` or `pixel value`
-  - Description: Define icon theme
+The following values will propagate to their child : `background`, `color` `font-size`, `icon-size`. 
+If you don't plan to override them you can omit the child definition.
 
+Additionally `.row-selected` inherit the base `.row` style so you can override only what's needed. 
 
+**Special classes**
+
+`.plugin-hint` : if you define this class onagre will apply a custom style to the search input 
+parts matching plugin regex, you can completely disable this by removing this class from your theme. 
+
+`.category-icon`: unless defined onagre will not draw category icons. 
 
 ## Reference
 
@@ -120,9 +121,78 @@ There are no selector each class must respect the predefined nesting order.
 - **Allowed properties:** `color`, `border-color`, `border-radius`, `border-width`, `width`.
 
 
+## Custom properties
 
+- `--exit-unfocused`
+  - Type: `bool`
+- `--font-family`
+  - Type: `String`
+- `--icon-theme`
+  - Type: `String`
+- `--width, --height`
+  - Type: `lenght`
+  - Possible values: `fill`, `shrink`, `fill-portion {value}`, `{value}`
+- `--icon-size`
+  - Type: `Integer` or `pixel value`
+- `--spacing`, `--text-width`*
+  - Type: `Integer` or `pixel value`
+- `--placeholder-color`, `--selection-color`
+  - Type: `hexcolor`
 
-
-## Properties
 
 ## Example
+
+```scss
+.onagre {
+  --exit-unfocused: false;
+  height: 250px;
+  width: 400px;
+  --font-family: "Iosevka,Iosevka Nerd Font";
+  font-size: 18px;
+  background: #151515;
+  color: #414141;
+  padding: 10px;
+
+  .container {
+    .search {
+      --spacing: 1;
+      background: #d8dee9;
+      border-radius: 0;
+      color: #18181b;
+      padding: 4px;
+      --height: fill-portion 1;
+      .plugin-hint {
+        font-size: 9px;
+        padding: 4px;
+        border-width: 2px;
+        --align-x: center;
+        --align-y: center;
+        --width: fill-portion 2;
+        --height: fill;
+      }
+
+      .input {
+        --width: fill-portion 11;
+      }
+
+    }
+
+    .rows {
+      --height: fill-portion 6;
+      .row-selected {
+        color: #ffffff;
+        --spacing: 3px;
+      }
+    }
+
+    .scrollable {
+      background: #151515;
+      width: 0;
+      .scroller {
+        width: 0;
+        color: #151515;
+      }
+    }
+  }
+}
+```
