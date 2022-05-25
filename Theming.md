@@ -4,7 +4,7 @@ A `.scss` extension is used for configuration in order to get syntax highlightin
 
 **Difference with css/scss:**
 - no selectors, each class must respect the predefined nesting order.
-- color properties support only hex values (opacity is supported)?
+- color properties support only hex values (opacity is supported).
 - unit properties support pixel values only (except for `border-radius` which expects percent value.
 - unit suffix such as `px` and `%` are optional.
 
