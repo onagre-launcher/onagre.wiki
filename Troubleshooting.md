@@ -1,3 +1,8 @@
+### The terminal plugin does not work or launch gnome-terminal
+
+To locate your default terminal pop-launcher uses [debian alternative](https://wiki.debian.org/DebianAlternatives). 
+You will need to symlink your favorite terminal to `/usr/bin/x-terminal-emulator` to have pop-launcher detecting it.   
+
 ### Transparency does not work
 
 You are probably running onagre on wayland, unfortunately transparency is not yet supported with vulkan backend. 
